@@ -1,3 +1,24 @@
+/*
+========================================================================
+Stored Procedure: Load Silver Layer (Bronze ----> Silver)
+========================================================================
+Script Purpose:
+        This stored procedure load data into 'silver' schema from 'bronze' schema.
+        It perform the following actions:
+        - Truncate the silver tables before loading data.
+        - Inserted and fixed the existing data belong to exact files from bronze schema.
+        - Load and store into the 'silver' schema.
+
+Parameters:
+        Nones.
+        This stored procedure does not accept any parameters or return any values.
+
+Usage Examples:
+    EXEC bronze.load_bronze;
+========================================================================
+*/
+
+
 CREATE OR ALTER PROCEDURE silver.load_silver AS
 BEGIN
     DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
